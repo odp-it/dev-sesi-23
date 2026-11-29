@@ -53,7 +53,7 @@ flowchart LR
 
 | Tahap | Sesi | Hasil di repo kelompok |
 | --- | --- | --- |
-| 1 | 21 | `docs/erd.drawio.png`, `docs/kamus-data.md`, `docs/review.md` |
+| 1 | 21 | `docs/erd.drawio.png`, `docs/data-dictionary.md`, `docs/review.md` |
 | 2 | 22 | `db/01-ddl.sql`, `db/02-seed.sql`, `db/03-test-invalid.sql`, `db/00-run-all.sql` |
 | **3** | **23 (sesi ini)** | `db/04-test-data.sql`, `db/05-laporan.sql`, `db/06-transaksi.sql`, `db/07-index.sql`, README bagian peta fitur, laporan, pertanyaan bisnis, bukti cek |
 | Presentasi | 24, 16.00-17.00 | 5 menit presentasi + 3 menit tanya jawab per kelompok, tanpa slide, README sebagai alur, demo langsung |
