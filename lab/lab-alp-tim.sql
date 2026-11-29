@@ -1,10 +1,10 @@
--- Sesi 23 · TEMPLATE LAMA (satu file). Lab sekarang memakai db/04-test-data.sql s.d. db/07-index.sql di repo kelompok
+-- Sesi 23 · TEMPLATE LAMA (satu file). Lab sekarang memakai db/04-test-data.sql s.d. db/07-index.sql di repo group
 -- (template odp-it/alp-db-template); file ini hanya rujukan pola. Cek otomatis tetap cek-lab.sql sesi 23.
--- Pakai tabel ALP kelompok dari Lab sesi 22 (awalan kelompok, mis. GRD_). Semua nama view dan index memakai
--- awalan yang sama. Semua contoh di bawah berupa komentar: ganti <...> dengan nama tabel dan kolom kelompok.
+-- Pakai tabel ALP group dari Lab sesi 22 (awalan group, mis. GRD_). Semua nama view dan index memakai
+-- awalan yang sama. Semua contoh di bawah berupa komentar: ganti <...> dengan nama tabel dan kolom group.
 -- Data simulasi saja.
 
--- 1. Test data: tabel transaksi utama kelompok minimal 5.000 baris (disarankan 50.000)
+-- 1. Test data: tabel transaksi utama group minimal 5.000 baris (disarankan 50.000)
 --    Di-generate dengan rumus (CONNECT BY, MOD) seperti ../demo-3/03-bulk-transactions.sql. Beri penanda test data
 --    (mis. kode berawalan 'UJI-') supaya bisa dihapus lagi, dan hapus dulu test data lama supaya file
 --    aman dijalankan ulang. Sebar ke ±500 parent test (akun/pembeli/kurir untuk test): dengan sedikit parent, optimizer
@@ -21,7 +21,7 @@
 -- BEGIN DBMS_STATS.GATHER_TABLE_STATS(USER, '<AWALAN>_<TABEL_TRANSAKSI>'); END;
 -- /
 
--- 2. Laporan ringkasan untuk dashboard: JOIN minimal 2 tabel kelompok + GROUP BY
+-- 2. Laporan ringkasan untuk dashboard: JOIN minimal 2 tabel ALP group + GROUP BY
 -- CREATE OR REPLACE VIEW <awalan>_lap_ringkasan AS
 -- SELECT ...
 -- FROM <awalan>_<tabel_1> a
@@ -29,13 +29,13 @@
 -- GROUP BY ...;
 -- SELECT * FROM <awalan>_lap_ringkasan FETCH FIRST 10 ROWS ONLY;
 
--- 3. Laporan data tanpa pasangan (mis. pelanggan tanpa transaksi): LEFT JOIN atau NOT EXISTS, 2 tabel kelompok.
+-- 3. Laporan data tanpa pasangan (mis. pelanggan tanpa transaksi): LEFT JOIN atau NOT EXISTS, 2 tabel ALP group.
 --    Hasilnya harus minimal 1 baris: siapkan satu data parent yang memang belum punya pasangan.
 -- CREATE OR REPLACE VIEW <awalan>_lap_tanpa_pasangan AS
 -- SELECT ...;
 -- SELECT * FROM <awalan>_lap_tanpa_pasangan;
 
--- 4. Query validasi / rekonsiliasi: tampilkan HANYA data yang melanggar aturan bisnis kelompok.
+-- 4. Query validasi / rekonsiliasi: tampilkan HANYA data yang melanggar aturan bisnis group.
 --    Data sehat = 0 baris.
 -- CREATE OR REPLACE VIEW <awalan>_cek_validasi AS
 -- SELECT ...;
@@ -47,7 +47,7 @@
 -- ROLLBACK;
 -- SELECT COUNT(*) AS baris_bermasalah FROM <awalan>_cek_validasi;
 
--- 5. Transaksi (dinilai manual): satu proses bisnis aplikasi kelompok berisi minimal 2 perintah DML.
+-- 5. Transaksi (dinilai manual): satu proses bisnis aplikasi group berisi minimal 2 perintah DML.
 --    Pilih data yang kondisinya bisa diulang, atau kembalikan di awal bagian ini.
 --    5a. Berhasil: tampilkan data sebelum, jalankan DML, COMMIT, tampilkan sesudah.
 -- SELECT ... ;
@@ -63,7 +63,7 @@
 -- ROLLBACK;
 -- SELECT ... ;
 
--- 6. Optimasi query yang paling sering dipakai aplikasi kelompok.
+-- 6. Optimasi query yang paling sering dipakai aplikasi group.
 --    Isi view dengan query itu apa adanya, termasuk WHERE berisi nilai contoh.
 -- CREATE OR REPLACE VIEW <awalan>_query_utama AS
 -- SELECT ...
@@ -74,15 +74,15 @@
 
 --    6a. Plan SEBELUM index
 -- DROP INDEX IF EXISTS <awalan>_idx_<nama>;
--- EXPLAIN PLAN SET STATEMENT_ID = 'kelompok-sebelum' FOR SELECT * FROM <awalan>_query_utama;
--- SELECT plan_table_output FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, 'kelompok-sebelum', 'TYPICAL'));
+-- EXPLAIN PLAN SET STATEMENT_ID = 'group-sebelum' FOR SELECT * FROM <awalan>_query_utama;
+-- SELECT plan_table_output FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, 'group-sebelum', 'TYPICAL'));
 
 --    6b. Index composite: kolom filter "=" dulu, kolom rentang sesudahnya
 -- CREATE INDEX <awalan>_idx_<nama> ON <awalan>_<tabel_transaksi> (<kolom_filter>, <kolom_waktu>);
 
 --    6c. Plan SESUDAH index
--- EXPLAIN PLAN SET STATEMENT_ID = 'kelompok-sesudah' FOR SELECT * FROM <awalan>_query_utama;
--- SELECT plan_table_output FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, 'kelompok-sesudah', 'TYPICAL'));
+-- EXPLAIN PLAN SET STATEMENT_ID = 'group-sesudah' FOR SELECT * FROM <awalan>_query_utama;
+-- SELECT plan_table_output FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, 'group-sesudah', 'TYPICAL'));
 
 --    6d. Bukti before/after (dinilai manual): isi tabel ini dari hasil 6a dan 6c.
 --        Buffers hanya bila langkah 3.0 sudah dijalankan (GATHER_PLAN_STATISTICS + DISPLAY_CURSOR).
