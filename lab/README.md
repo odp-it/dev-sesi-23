@@ -20,7 +20,7 @@ Struktur file Tahap 3 (dari template repo kelompok):
 3. **Transaksi (`db/06-transaksi.sql`).** Satu proses bisnis tema kelompok, minimal 2 perintah DML: skenario berhasil dengan `COMMIT`, skenario gagal yang di-`ROLLBACK`, dengan `SELECT` sebelum dan sesudah. `CEK_VALIDASI` tetap 0 baris setelahnya.
 4. **Index (`db/07-index.sql`).** Catat plan `QUERY_UTAMA` sebelum index, buat index composite berawalan kelompok (kolom filter `=` dulu, lalu kolom waktu), catat plan sesudahnya. Operation harus berubah dari `TABLE ACCESS FULL` ke `INDEX RANGE SCAN`.
 5. **`00-run-all.sql`.** Panggil `01`, `02`, `04`, `05`, `07` (06 tidak). Jalankan dua kali berturut-turut tanpa error.
-6. **Cek otomatis.** Buka `cek-lab.sql` sesi 23 (folder `lab` di repo `dev-sesi-23`, atau folder `challenge` di ZIP lab sesi 23), ganti awalan di baris `DEFINE awalan = 'GRD'` dengan awalan kelompok (huruf besar, tanpa garis bawah), pasang koneksi, tekan **F5**. Output berupa tabel poin otomatis (maks. 80). Perbaiki file `db/` kelompok, bangun ulang, cek lagi. Jalankan juga `cek-erd.py` (sesi 21) dan `cek-lab.sql` sesi 22 untuk bukti.
+6. **Cek otomatis.** Buka `cek-lab.sql` sesi 23 (folder `lab` di repo `dev-sesi-23`, atau folder `challenge` di ZIP lab sesi 23), ganti awalan di baris `DEFINE awalan = 'GRD'` dengan awalan kelompok (huruf besar, tanpa garis bawah), pasang koneksi, tekan **F5**. Output berupa tabel poin otomatis (maks. 80). Perbaiki file `db/` kelompok, bangun ulang, cek lagi. Jalankan juga `cek-erd.mjs` (sesi 21) dan `cek-lab.sql` sesi 22 untuk bukti.
 7. **README repo kelompok.** Isi bagian **Peta fitur → tabel → query** (satu baris per fitur MVP, kolom endpoint usulan), **Laporan untuk dashboard** (hasil `LAP_RINGKASAN` ringkas dan tiga view lain), **Pertanyaan bisnis** (3 pertanyaan yang dijawab view atau query kelompok), dan **Bukti cek** (tempel baris `Subtotal otomatis` ketiga cek serta cost plan sebelum dan sesudah). Hapus semua `TODO`.
 8. **Push** ke repo kelompok. Semua harus siap sebelum presentasi sesi 24 pukul 16.00 (pakai jeda siang) dan dinilai langsung di kelas; push final 23.59 hanya untuk serah terima ke pengajar backend.
 
@@ -112,7 +112,7 @@ Yang dinilai (project 100 poin, dinilai di kelas):
 
 | Komponen | Poin | Yang ditunjukkan |
 | --- | --- | --- |
-| A. ERD + kamus data | 25 | ERD, skor `cek-erd.py`, entity sesuai fitur MVP, tabel user + role, satu aturan data dan alasannya |
+| A. ERD + kamus data | 25 | ERD, skor `cek-erd.mjs`, entity sesuai fitur MVP, tabel user + role, satu aturan data dan alasannya |
 | B. Database | 35 | `00-run-all.sql` live, skor `cek-lab.sql` sesi 22, satu input salah ditolak dengan kode ORA, data contoh masuk akal |
 | C. Laporan + kesiapan backend | 15 | `<awalan>_LAP_RINGKASAN` tampil dengan data, peta fitur mencakup tiap fitur MVP, 2-3 endpoint pertama |
 | D. Penyampaian | 25 | Masalah, ide dan produk BNI → data runtut, selesai 5 menit, tanya jawab dijawab dengan data atau query |
