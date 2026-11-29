@@ -1,6 +1,6 @@
 # 23 - Oracle Querying & Optimization
 
-Demo memakai tabel dan data Tabungan UMKM dari sesi 22 (fitur keuangan digital untuk nasabah UMKM sebuah bank fiktif). Hasil Demo: query laporan dan rekonsiliasi lintas tabel, transfer yang di-commit dan di-rollback dengan bukti dari dua session, bukti before/after index `IDX_TXN_ACCOUNT_AT` dari execution plan, dan satu query mutasi dari Java atau Node.js dengan bind variable. Lab adalah **Tahap 3 project ALP**: tiap group mengerjakan hal yang sama untuk database kelompoknya sendiri di repo group (`db/04` sampai `db/07`, README bagian laporan dan bukti cek), lalu mempresentasikannya di akhir sesi 24.
+Demo memakai tabel dan data Tabungan UMKM dari sesi 22 (fitur keuangan digital untuk nasabah UMKM sebuah bank fiktif). Hasil Demo: query laporan dan rekonsiliasi lintas tabel, transfer yang di-commit dan di-rollback dengan bukti dari dua session, bukti before/after index `IDX_TXN_ACCOUNT_AT` dari execution plan, dan satu query mutasi dari Java atau Node.js dengan bind variable. Lab adalah **Tahap 3 project ALP**: tiap group mengerjakan hal yang sama untuk database group-nya sendiri di repo group (`db/04` sampai `db/07`, README bagian laporan dan bukti cek), lalu mempresentasikannya di akhir sesi 24.
 
 ## Environment & Tools
 
@@ -53,7 +53,7 @@ flowchart LR
 
 | Tahap | Sesi | Hasil di repo group |
 | --- | --- | --- |
-| 1 | 21 | `docs/erd.drawio.png`, `docs/data-dictionary.md`, `docs/review.md` |
+| 1 | 21 | `docs/erd.drawio.png`, `docs/data-dictionary.md`, `docs/starter-changes.md` |
 | 2 | 22 | `db/01-ddl.sql`, `db/02-seed.sql`, `db/03-test-invalid.sql`, `db/00-run-all.sql` |
 | **3** | **23 (sesi ini)** | `db/04-test-data.sql`, `db/05-laporan.sql`, `db/06-transaksi.sql`, `db/07-index.sql`, README bagian peta fitur, laporan, pertanyaan bisnis, bukti cek |
 | Presentasi | 24, 16.00-17.00 | 5 menit presentasi + 3 menit tanya jawab per group, tanpa slide, README sebagai alur, demo langsung |

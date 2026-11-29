@@ -12,7 +12,7 @@ Jalankan R1 dengan Run Statement. Yang harus terlihat: 3 baris, `KCP-SIM-03` pun
 
 ## 1.2 Kerjakan R1b-R6
 
-Tulis query di bawah tiap soal, jalankan, cocokkan kolom dan jumlah baris dengan keterangan `Expected`. Sintaks: lihat slide *INNER JOIN*, *LEFT JOIN untuk Data Tanpa Pasangan*, *JOIN Tiga Tabel*, *Subquery dan EXISTS*, *Rekonsiliasi Saldo*.
+Tulis query di bawah tiap soal, jalankan, cocokkan kolom dan jumlah baris dengan keterangan `Expected`. Sintaks: lihat slide *INNER JOIN*, *LEFT JOIN untuk Data Tanpa Pasangan*, *Datanya Tersebar di Empat Tabel*, *Subquery dan EXISTS*, *Rekonsiliasi Saldo*.
 
 Titik rawan:
 - `COUNT(*)` menghitung baris hasil JOIN, termasuk baris kosong dari `LEFT JOIN`. Untuk "tidak punya pasangan", hitung kolom dari tabel kanan, mis. `COUNT(t.txn_id)`.

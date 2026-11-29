@@ -1,5 +1,5 @@
 -- Sesi 23 · TEMPLATE LAMA (satu file). Lab sekarang memakai db/04-test-data.sql s.d. db/07-index.sql di repo group
--- (template odp-it/alp-db-template); file ini hanya rujukan pola. Cek otomatis tetap cek-lab.sql sesi 23.
+-- (template odp-it/alp-db-template); file ini hanya referensi pola. Cek otomatis tetap cek-lab.sql sesi 23.
 -- Pakai tabel ALP group dari Lab sesi 22 (awalan group, mis. GRD_). Semua nama view dan index memakai
 -- awalan yang sama. Semua contoh di bawah berupa komentar: ganti <...> dengan nama tabel dan kolom group.
 -- Data simulasi saja.
@@ -74,15 +74,15 @@
 
 --    6a. Plan SEBELUM index
 -- DROP INDEX IF EXISTS <awalan>_idx_<nama>;
--- EXPLAIN PLAN SET STATEMENT_ID = 'group-sebelum' FOR SELECT * FROM <awalan>_query_utama;
--- SELECT plan_table_output FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, 'group-sebelum', 'TYPICAL'));
+-- EXPLAIN PLAN SET STATEMENT_ID = '<AWALAN>_SEBELUM' FOR SELECT * FROM <awalan>_query_utama;
+-- SELECT plan_table_output FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, '<AWALAN>_SEBELUM', 'TYPICAL'));
 
 --    6b. Index composite: kolom filter "=" dulu, kolom rentang sesudahnya
 -- CREATE INDEX <awalan>_idx_<nama> ON <awalan>_<tabel_transaksi> (<kolom_filter>, <kolom_waktu>);
 
 --    6c. Plan SESUDAH index
--- EXPLAIN PLAN SET STATEMENT_ID = 'group-sesudah' FOR SELECT * FROM <awalan>_query_utama;
--- SELECT plan_table_output FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, 'group-sesudah', 'TYPICAL'));
+-- EXPLAIN PLAN SET STATEMENT_ID = '<AWALAN>_SESUDAH' FOR SELECT * FROM <awalan>_query_utama;
+-- SELECT plan_table_output FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, '<AWALAN>_SESUDAH', 'TYPICAL'));
 
 --    6d. Bukti before/after (dinilai manual): isi tabel ini dari hasil 6a dan 6c.
 --        Buffers hanya bila langkah 3.0 sudah dijalankan (GATHER_PLAN_STATISTICS + DISPLAY_CURSOR).

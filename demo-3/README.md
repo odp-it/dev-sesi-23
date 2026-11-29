@@ -4,6 +4,8 @@
 
 Kerjakan 3.0-3.4: baca execution plan, buat index, dan bandingkan sebelum dan sesudah.
 
+Jalankan 3.0 dan 3.1 di awal Demo 3, bersamaan dengan instruktur (load data berjalan selagi konsep dibawakan); sebelum coffee break sampai 3.2, sesudah coffee break 3.3-3.4.
+
 ## 3.0 Izin membaca statistik eksekusi
 
 `DBMS_XPLAN.DISPLAY_CURSOR` (dipakai di P3 dan P6) membaca view sistem `V$SQL` dan `V$SESSION`. User `ALP_DEV` belum punya izin itu. Di laptop sendiri, peserta adalah admin database-nya, jadi berikan izinnya sekali lewat terminal di folder `demo-3`:

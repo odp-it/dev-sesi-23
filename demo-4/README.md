@@ -41,7 +41,7 @@ Variabel ini hanya berlaku di terminal itu. Buka terminal baru = ulangi 4.0.
 
 ## 4.1-4.2 · Jalur Java
 
-1. Masuk ke folder `java` dan cek JDK:
+1. Dari folder `demo-4`, masuk ke folder `java` dan cek JDK (kalau masih di folder `node`, jalankan `cd ..` dulu):
 
 ```bash
 cd java
@@ -93,7 +93,7 @@ Mutasi SIM-1000004 bulan 2026-02
 
 ## 4.1-4.2 · Jalur Node.js
 
-1. Masuk ke folder `node` dan install dependency (sekali saja):
+1. Dari folder `demo-4`, masuk ke folder `node` dan install dependency sekali saja (kalau masih di folder `java`, jalankan `cd ..` dulu):
 
 ```bash
 cd node

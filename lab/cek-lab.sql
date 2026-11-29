@@ -1,10 +1,10 @@
--- Sesi 23 · Lab: cek otomatis Laporan + Optimasi ALP Tim (80 poin otomatis; 20 poin dinilai manual)
+-- Sesi 23 · Lab: cek otomatis Laporan + Optimasi ALP Group (80 poin otomatis; 20 poin dinilai manual)
 -- Cara pakai:
 --   1. Ganti awalan di baris DEFINE di bawah (huruf besar, tanpa garis bawah), mis. GRD untuk tabel GRD_*.
 --   2. Pasang koneksi ALP_DEV @ FREEPDB1, tekan Run Script (F5).
---   3. Baca tabel poin di Script Output. Perbaiki file Lab tim, jalankan lagi, lalu cek lagi.
--- Script ini membaca katalog, menjalankan SELECT pada view tim, dan membuat plan query utama.
--- Baris plan milik script dibatalkan lagi dengan ROLLBACK TO SAVEPOINT: data dan transaksi tim tidak diubah.
+--   3. Baca tabel poin di Script Output. Perbaiki file Lab group, jalankan lagi, lalu cek lagi.
+-- Script ini membaca katalog, menjalankan SELECT pada view group, dan membuat plan query utama.
+-- Baris plan milik script dibatalkan lagi dengan ROLLBACK TO SAVEPOINT: data dan transaksi group tidak diubah.
 
 SET SERVEROUTPUT ON SIZE UNLIMITED
 SET VERIFY OFF
@@ -29,7 +29,7 @@ DECLARE
 
   PROCEDURE baris(k VARCHAR2, hasil VARCHAR2, poin PLS_INTEGER, maks PLS_INTEGER) IS
   BEGIN
-    DBMS_OUTPUT.PUT_LINE(RPAD(k, 32) || RPAD(NVL(hasil, ' '), 30) || LPAD(poin, 3) || ' / ' || LPAD(maks, 2));
+    DBMS_OUTPUT.PUT_LINE(RPAD(k, 34) || RPAD(NVL(hasil, ' '), 29) || LPAD(poin, 3) || ' / ' || LPAD(maks, 2));
   END;
 
   -- jumlah baris view; -1 = view belum ada atau gagal dijalankan
@@ -44,7 +44,7 @@ DECLARE
     WHEN OTHERS THEN RETURN -1;
   END;
 
-  -- jumlah tabel tim yang dibaca view (termasuk lewat view lain)
+  -- jumlah tabel group yang dibaca view (termasuk lewat view lain)
   FUNCTION tabel_dibaca(nama VARCHAR2) RETURN PLS_INTEGER IS
     n PLS_INTEGER;
   BEGIN
@@ -81,11 +81,11 @@ BEGIN
 
   SELECT COUNT(*) INTO n_tabel FROM user_tables WHERE table_name LIKE v_pola ESCAPE '\';
 
-  DBMS_OUTPUT.PUT_LINE('Cek Lab Sesi 23 - awalan ' || v_awalan || '_ (' || n_tabel || ' tabel tim)');
-  DBMS_OUTPUT.PUT_LINE(RPAD('Kriteria', 32) || RPAD('Hasil', 30) || 'Poin');
-  DBMS_OUTPUT.PUT_LINE(RPAD('-', 70, '-'));
+  DBMS_OUTPUT.PUT_LINE('Cek Lab Sesi 23 - awalan ' || v_awalan || '_ (' || n_tabel || ' tabel group)');
+  DBMS_OUTPUT.PUT_LINE(RPAD('Kriteria', 34) || RPAD('Hasil', 29) || 'Poin');
+  DBMS_OUTPUT.PUT_LINE(RPAD('-', 71, '-'));
 
-  -- 1. Laporan ringkasan (20): jalan dan berisi 8, 2 tabel tim 6, GROUP BY 6
+  -- 1. Laporan ringkasan (20): jalan dan berisi 8, 2 tabel group 6, GROUP BY 6
   n_baris := isi_view('LAP_RINGKASAN');
   n_ref := tabel_dibaca('LAP_RINGKASAN');
   p := 0;
@@ -103,7 +103,7 @@ BEGIN
   v_total := v_total + p;
   baris('1. Laporan ringkasan', v_hasil, p, 20);
 
-  -- 2. Laporan tanpa pasangan (10): minimal 1 baris 4, 2 tabel tim 3, LEFT JOIN / NOT EXISTS 3
+  -- 2. Laporan tanpa pasangan (10): minimal 1 baris 4, 2 tabel group 3, LEFT JOIN / NOT EXISTS 3
   n_baris := isi_view('LAP_TANPA_PASANGAN');
   n_ref := tabel_dibaca('LAP_TANPA_PASANGAN');
   p := 0;
@@ -120,7 +120,7 @@ BEGIN
   v_total := v_total + p;
   baris('2. Laporan tanpa pasangan', v_hasil, p, 10);
 
-  -- 3. Query validasi (10): membaca tabel tim 5, hasil 0 baris pada data sehat 5
+  -- 3. Query validasi (10): membaca tabel group 5, hasil 0 baris pada data sehat 5
   n_baris := isi_view('CEK_VALIDASI');
   n_ref := tabel_dibaca('CEK_VALIDASI');
   p := 0;
@@ -135,7 +135,7 @@ BEGIN
   v_total := v_total + p;
   baris('3. Query validasi (0 baris)', v_hasil, p, 10);
 
-  -- 4. Test data (10): tabel tim terbesar >= 5.000 baris 10, >= 1.000 baris 5
+  -- 4. Test data (10): tabel group terbesar >= 5.000 baris 10, >= 1.000 baris 5
   FOR t IN (SELECT table_name FROM user_tables WHERE table_name LIKE v_pola ESCAPE '\') LOOP
     EXECUTE IMMEDIATE 'SELECT COUNT(*) FROM "' || t.table_name || '"' INTO n_baris;
     n_maks := GREATEST(n_maks, n_baris);
@@ -144,7 +144,7 @@ BEGIN
   v_total := v_total + p;
   baris('4. Test data (min. 5.000 baris)', 'terbesar ' || n_maks || ' baris', p, 10);
 
-  -- 5. Index buatan tim, bukan index milik PK/UNIQUE (10): composite 10, satu kolom 5
+  -- 5. Index buatan group, bukan index milik PK/UNIQUE (10): composite 10, satu kolom 5
   FOR i IN (SELECT ui.index_name,
                    (SELECT COUNT(*) FROM user_ind_columns ic WHERE ic.index_name = ui.index_name) AS kolom
               FROM user_indexes ui
@@ -156,9 +156,9 @@ BEGIN
   END LOOP;
   p_idx := CASE WHEN n_kolom >= 2 THEN 10 WHEN n_idx >= 1 THEN 5 ELSE 0 END;
   v_total := v_total + p_idx;
-  baris('5. Index buatan tim (composite)', n_idx || ' index, maks ' || n_kolom || ' kolom', p_idx, 10);
+  baris('5. Index buatan group (composite)', n_idx || ' index, maks ' || n_kolom || ' kolom', p_idx, 10);
 
-  -- 6. Query utama dan plan (20): view ber-WHERE dan berisi 5, plan memakai index tim 15
+  -- 6. Query utama dan plan (20): view ber-WHERE dan berisi 5, plan memakai index group 15
   n_baris := isi_view('QUERY_UTAMA');
   n_ref := tabel_dibaca('QUERY_UTAMA');
   p := 0;
@@ -183,9 +183,9 @@ BEGIN
     ROLLBACK TO SAVEPOINT cek_lab_23;
     IF n_pakai >= 1 THEN
       p := 20;
-      v_hasil := v_hasil || ', pakai index tim';
+      v_hasil := v_hasil || ', pakai index group';
     ELSE
-      v_hasil := v_hasil || ', tanpa index tim';
+      v_hasil := v_hasil || ', tanpa index group';
     END IF;
   END IF;
   v_total := v_total + p;
@@ -194,7 +194,7 @@ BEGIN
     DBMS_OUTPUT.PUT_LINE('   plan: INDEX scan pada ' || v_idx_plan);
   END IF;
 
-  DBMS_OUTPUT.PUT_LINE(RPAD('-', 70, '-'));
+  DBMS_OUTPUT.PUT_LINE(RPAD('-', 71, '-'));
   baris('Subtotal otomatis', ' ', v_total, 80);
   DBMS_OUTPUT.PUT_LINE('Dinilai manual (20): transaksi 10, bukti before/after 5, bukti validasi 5.');
 END;

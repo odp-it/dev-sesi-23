@@ -10,19 +10,19 @@ Struktur file Tahap 3 (dari template repo group):
 
 | File | Isi | Masuk `00-run-all.sql` |
 | --- | --- | --- |
-| `db/04-test-data.sql` | Test data di tabel transaksi utama, penanda `UJI` | Ya |
+| `db/04-test-data.sql` | Test data di tabel transaksi utama, tanda `UJI` | Ya |
 | `db/05-laporan.sql` | Empat view: `<awalan>_LAP_RINGKASAN`, `<awalan>_LAP_TANPA_PASANGAN`, `<awalan>_CEK_VALIDASI`, `<awalan>_QUERY_UTAMA` | Ya |
 | `db/06-transaksi.sql` | Proses bisnis dengan `COMMIT` dan skenario gagal `ROLLBACK` | Tidak (sengaja memicu error) |
 | `db/07-index.sql` | Plan sebelum, `CREATE INDEX`, plan sesudah | Ya |
 
-1. **Test data (`db/04-test-data.sql`).** Minimal 5.000 baris di tabel transaksi utama (disarankan 50.000), dengan penanda `UJI` di kode. **Sebar ke ±500 entity** (akun, pembeli, atau kurir test dengan kode `...-UJI-0001` dan seterusnya), bukan ke 10 entity: pola `CONNECT BY` dan `MOD(n, 500) + 1` seperti 515 rekening di Demo 3. Jalankan `DBMS_STATS.GATHER_TABLE_STATS` sesudahnya. Semua constraint tetap berlaku. Alasannya ada di bagian Test data dan index di bawah.
+1. **Test data (`db/04-test-data.sql`).** Minimal 5.000 baris di tabel transaksi utama (disarankan 50.000), dengan tanda `UJI` di kode. **Sebar ke ±500 entity** (akun, pembeli, atau kurir test dengan kode `...-UJI-0001` dan seterusnya) (jangan ke 10 entity): pola `CONNECT BY` dan `MOD(n, 500) + 1` seperti 515 rekening di Demo 3. Jalankan `DBMS_STATS.GATHER_TABLE_STATS` sesudahnya. Semua constraint tetap berlaku. Alasannya ada di bagian Test data dan index di bawah.
 2. **Laporan (`db/05-laporan.sql`).** Buat empat view dengan nama persis di atas: `LAP_RINGKASAN` (`JOIN` minimal 2 tabel ALP group + `GROUP BY`, filter data `SIM` supaya test data tidak ikut), `LAP_TANPA_PASANGAN` (`LEFT JOIN` atau `NOT EXISTS`, minimal 1 baris), `CEK_VALIDASI` (hanya baris yang melanggar aturan; data sehat = 0 baris), dan `QUERY_UTAMA` (query yang paling sering dipakai aplikasi, `WHERE` berisi filter `=` dan rentang waktu). Buktikan validasinya: rusak satu data, hitung lagi, `ROLLBACK`.
 3. **Transaksi (`db/06-transaksi.sql`).** Satu proses bisnis tema group, minimal 2 perintah DML: skenario berhasil dengan `COMMIT`, skenario gagal yang di-`ROLLBACK`, dengan `SELECT` sebelum dan sesudah. `CEK_VALIDASI` tetap 0 baris setelahnya.
 4. **Index (`db/07-index.sql`).** Catat plan `QUERY_UTAMA` sebelum index, buat index composite berawalan group (kolom filter `=` dulu, lalu kolom waktu), catat plan sesudahnya. Operation harus berubah dari `TABLE ACCESS FULL` ke `INDEX RANGE SCAN`.
 5. **`00-run-all.sql`.** Panggil `01`, `02`, `04`, `05`, `07` (06 tidak). Jalankan dua kali berturut-turut tanpa error.
 6. **Cek otomatis.** Buka `cek-lab.sql` sesi 23 (folder `lab` di repo `dev-sesi-23`, atau folder `challenge` di ZIP lab sesi 23), ganti awalan di baris `DEFINE awalan = 'GRD'` dengan awalan group (huruf besar, tanpa garis bawah), pasang koneksi, tekan **F5**. Output berupa tabel poin otomatis (maks. 80). Perbaiki file `db/` group, bangun ulang, cek lagi. Jalankan juga `cek-erd.mjs` (sesi 21) dan `cek-lab.sql` sesi 22 untuk bukti.
 7. **README repo group.** Isi bagian **Peta fitur → tabel → query** (satu baris per fitur MVP, kolom endpoint usulan), **Laporan untuk dashboard** (hasil `LAP_RINGKASAN` ringkas dan tiga view lain), **Pertanyaan bisnis** (3 pertanyaan yang dijawab view atau query group), dan **Bukti cek** (tempel baris `Subtotal otomatis` ketiga cek serta cost plan sebelum dan sesudah). Hapus semua `TODO`.
-8. **Push** ke repo group. Semua harus siap sebelum presentasi sesi 24 pukul 16.00 (pakai jeda siang) dan dinilai langsung di kelas; push final 23.59 hanya untuk serah terima ke pengajar backend.
+8. **Push** ke repo group. Semua harus siap sebelum presentasi sesi 24 pukul 16.00 (pakai jeda siang) dan dinilai langsung di kelas; push final 23.59 hanya untuk handover ke pengajar backend.
 
 Instruktur menayangkan contoh hasil akhir di layar (view, plan sebelum/sesudah index, dan output cek); filenya tidak dibagikan.
 
@@ -68,25 +68,20 @@ Rubrik ini panduan kerja group; nilai project diberikan saat presentasi sesi 24 
 
 | Kriteria | Poin | Dinilai oleh | Indikator keberhasilan |
 | --- | --- | --- | --- |
-| Laporan ringkasan | 20 | `cek-lab.sql` | `LAP_RINGKASAN` berisi minimal 1 baris (8), membaca minimal 2 tabel tim (6), memakai `GROUP BY` (6) |
-| Laporan tanpa pasangan | 10 | `cek-lab.sql` | `LAP_TANPA_PASANGAN` minimal 1 baris (4), 2 tabel tim (3), `LEFT JOIN` atau `NOT EXISTS` (3) |
-| Query validasi | 10 | `cek-lab.sql` | `CEK_VALIDASI` membaca tabel tim (5) dan menghasilkan 0 baris pada data sehat (5) |
-| Test data | 10 | `cek-lab.sql` | Tabel tim terbesar minimal 5.000 baris (10), atau minimal 1.000 baris (5) |
-| Index buatan tim | 10 | `cek-lab.sql` | Index di tabel tim di luar index PK/`UNIQUE`: composite (10), satu kolom (5) |
-| Query utama + plan | 20 | `cek-lab.sql` | `QUERY_UTAMA` memakai `WHERE` dan berisi minimal 1 baris (5); plan memakai index buatan tim lewat range atau unique scan (15) |
-| Transaksi | 10 | Review tim lain | Proses bisnis minimal 2 DML dengan `COMMIT` (5); skenario gagal di-`ROLLBACK` dan data terbukti kembali (5) |
-| Bukti before/after | 5 | Review tim lain | Tabel operation dan cost (plus Buffers bila 3.0 sudah dijalankan) sebelum dan sesudah index |
-| Bukti validasi | 5 | Review tim lain | Data sengaja dirusak, `CEK_VALIDASI` menampilkannya, `ROLLBACK`, kembali 0 baris |
+| Laporan ringkasan | 20 | `cek-lab.sql` | `LAP_RINGKASAN` berisi minimal 1 baris (8), membaca minimal 2 tabel group (6), memakai `GROUP BY` (6) |
+| Laporan tanpa pasangan | 10 | `cek-lab.sql` | `LAP_TANPA_PASANGAN` minimal 1 baris (4), 2 tabel group (3), `LEFT JOIN` atau `NOT EXISTS` (3) |
+| Query validasi | 10 | `cek-lab.sql` | `CEK_VALIDASI` membaca tabel group (5) dan menghasilkan 0 baris pada data sehat (5) |
+| Test data | 10 | `cek-lab.sql` | Tabel group terbesar minimal 5.000 baris (10), atau minimal 1.000 baris (5) |
+| Index buatan group | 10 | `cek-lab.sql` | Index di tabel group di luar index PK/`UNIQUE`: composite (10), satu kolom (5) |
+| Query utama + plan | 20 | `cek-lab.sql` | `QUERY_UTAMA` memakai `WHERE` dan berisi minimal 1 baris (5); plan memakai index buatan group lewat range atau unique scan (15) |
+| Transaksi | 10 | Review | Proses bisnis minimal 2 DML dengan `COMMIT` (5); skenario gagal di-`ROLLBACK` dan data terbukti kembali (5) |
+| Bukti before/after | 5 | Review | Tabel operation dan cost (plus Buffers bila 3.0 sudah dijalankan) sebelum dan sesudah index |
+| Bukti validasi | 5 | Review | Data sengaja dirusak, `CEK_VALIDASI` menampilkannya, `ROLLBACK`, kembali 0 baris |
 | **Total** | **100** | | |
 
-Prioritas: kerjakan dulu kriteria wajib: laporan ringkasan (20), query validasi (10), index buatan tim (10), query utama + plan (20) = 60 poin. Target minimal 60 poin.
+Prioritas: kerjakan dulu kriteria wajib: laporan ringkasan (20), query validasi (10), index buatan group (10), query utama + plan (20) = kriteria wajib (60 poin). Target skor otomatis minimal 48 dari 80 (60%). Skor otomatis di bawah 48 dari 80 (60%): lanjutkan sebelum presentasi sampai memenuhi rubrik, dan cek sendiri dengan `cek-lab.sql`.
 
 `cek-lab.sql` membaca katalog, menjalankan `SELECT` pada view group, dan membuat plan `QUERY_UTAMA`. Baris plan milik script dibatalkan lagi (`ROLLBACK TO SAVEPOINT`), jadi data dan transaksi yang belum di-commit tidak berubah.
-
-## Bonus Lab (opsional, maks. +10)
-
-1. (+5) Jalankan query utama tim dari Java atau Node.js: salin `Main.java` atau `mutasi.mjs`, ganti SQL-nya, kirim nilai filter lewat bind variable, password tetap dari environment variable. Jalankan juga dengan nilai berisi `' OR '1'='1` dan catat hasilnya.
-2. (+5) Tambah satu view `<awalan>_LAP_PERSENTASE`: porsi tiap group terhadap total (subquery di dalam `ROUND`, seperti Tantangan tambahan Demo 1).
 
 ## Persiapan Presentasi (sesi 24, 16.00-17.00)
 
@@ -117,4 +112,4 @@ Yang dinilai (project 100 poin, dinilai di kelas):
 | C. Laporan + kesiapan backend | 15 | `<awalan>_LAP_RINGKASAN` tampil dengan data, peta fitur mencakup tiap fitur MVP, 2-3 endpoint pertama |
 | D. Penyampaian | 25 | Masalah, ide dan produk BNI → data runtut, selesai 5 menit, tanya jawab dijawab dengan data atau query |
 
-Repo pukul 23.59 hanya untuk serah terima ke pengajar backend.
+Repo pukul 23.59 hanya untuk handover ke pengajar backend.
