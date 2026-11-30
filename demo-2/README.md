@@ -4,7 +4,7 @@
 
 Kerjakan 2.0-2.7 berpasangan: transfer dalam satu transaksi, dilihat dari dua session.
 
-Satu laptop, dua tab editor. Setiap tab worksheet SQL Developer for VS Code memakai session database sendiri.
+Setiap pasangan cukup memakai satu laptop dengan dua tab editor. Setiap tab worksheet SQL Developer for VS Code memakai session database sendiri.
 
 Alur Demo 2 (blok oranye: transfer berhasil, blok biru: transfer gagal lalu rollback):
 

@@ -9,7 +9,7 @@ Siapkan sebelum mulai. Versi dikunci: jangan update tool di tengah pengerjaan.
 | Item | Versi | Cara cek | Harus terlihat |
 | --- | --- | --- | --- |
 | Container Oracle | Oracle AI Database 26ai Free 23.26.4 (`container-registry.oracle.com/database/free:23.26.4.0-lite`) | `docker ps` | `oracle-alp` dengan status `(healthy)` |
-| Data sesi 22 | | Run Statement `SELECT COUNT(*) FROM transactions;` sebagai `ALP_DEV` | `125` (atau `127` kalau Demo 2 sudah pernah dikerjakan) |
+| Data sesi 22 | | Run Statement `SELECT COUNT(*) FROM transactions;` sebagai `ALP_DEV` | `125` (`127` bila transfer Demo 2 sesi ini sudah pernah di-commit, mis. saat mengulang) |
 | VS Code + Oracle SQL Developer for VS Code | 26.3.1 | Panel SQL Developer | Koneksi `ALP_DEV @ FREEPDB1` |
 | Pilihan Java: JDK | Temurin/OpenJDK 25 (sama dengan sesi 13) | `java -version` | `openjdk version "25...` |
 | Pilihan Java: driver | `ojdbc17-23.26.4.0.0.jar` (Maven Central) | Didownload di langkah 4.1 | File ±8,4 MB di `java/lib/` |

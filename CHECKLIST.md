@@ -9,7 +9,7 @@
 - [ ] Transfer gagal di 2.5 dibatalkan dengan `ROLLBACK`, saldo `SIM-1000010` kembali
 - [ ] Tabel before/after index terisi (operation, cost, Buffers)
 - [ ] Mutasi `SIM-1000004` Februari 2026 tampil dari Java atau Node.js: 4 transaksi
-- [ ] Lab: `db/04` sampai `db/07` ada di repo group, `00-run-all.sql` jalan dua kali tanpa error, dan `lab/cek-lab.sql` sesi 23 menampilkan skor otomatis (skor otomatis minimal 48 dari 80 (60%))
+- [ ] Lab: `db/04` sampai `db/07` ada di repo group, `00-run-all.sql` jalan dua kali tanpa error, dan `lab/cek-lab.sql` sesi 23 menampilkan skor otomatis (skor otomatis minimal 48 dari 80, yaitu 60%)
 - [ ] Lab: `db/06-transaksi.sql` punya skenario `COMMIT` dan skenario `ROLLBACK`
 - [ ] Lab: README repo group berisi peta fitur, laporan, 3 pertanyaan bisnis, dan bukti cek (tanpa `TODO`)
 

@@ -8,7 +8,7 @@ Pilih satu jalur. Keduanya menjalankan query mutasi yang sama dengan bind variab
 
 ## 4.0 Simpan password di environment variable
 
-Password tidak ditulis di file kode. Buka terminal di folder `demo-4`, ketik perintah sesuai OS, lalu ketik password `ALP_DEV` (tidak tampil di layar) dan Enter.
+Password tidak ditulis di file kode. Buka terminal baru di VS Code (**Terminal > New Terminal**, terbuka di folder utama repo), ketik perintah sesuai OS, lalu ketik password `ALP_DEV` (tidak tampil di layar) dan Enter.
 
 macOS / Linux (zsh):
 
@@ -41,10 +41,10 @@ Variabel ini hanya berlaku di terminal itu. Buka terminal baru = ulangi 4.0.
 
 ## 4.1-4.2 · Jalur Java
 
-1. Dari folder `demo-4`, masuk ke folder `java` dan cek JDK (kalau masih di folder `node`, jalankan `cd ..` dulu):
+1. Masuk ke folder `java` dan cek JDK. `java -version` harus menampilkan 25 (minimal 17); Java 8 gagal dengan `Could not find or load main class Main.java`. Dari folder utama repo (kalau terminal masih di folder `node`, cukup `cd ../java`):
 
 ```bash
-cd java
+cd demo-4/java
 java -version
 ```
 
@@ -93,10 +93,10 @@ Mutasi SIM-1000004 bulan 2026-02
 
 ## 4.1-4.2 · Jalur Node.js
 
-1. Dari folder `demo-4`, masuk ke folder `node` dan install dependency sekali saja (kalau masih di folder `java`, jalankan `cd ..` dulu):
+1. Masuk ke folder `node` dan install dependency sekali saja. Dari folder utama repo (kalau terminal masih di folder `java`, cukup `cd ../node`):
 
 ```bash
-cd node
+cd demo-4/node
 npm install
 ```
 
