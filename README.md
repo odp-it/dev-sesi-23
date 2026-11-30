@@ -99,6 +99,6 @@ Tabungan UMKM adalah fitur keuangan digital untuk nasabah UMKM sebuah bank fikti
 
 1. (Opsional) `demo-3/03b-hapus-bulk.sql` untuk menghapus data bulk. Test data `UJI` di repo group dibiarkan: laporan dashboard memfilter data `SIM`.
 2. Tutup terminal supaya `ORACLE_PASSWORD` hilang dari memori.
-3. `docker stop oracle-alp` kalau sudah selesai.
+3. Biarkan container `oracle-alp` tetap jalan: sesi 24 dan presentasi group jam 16.00 masih memakainya. `docker stop oracle-alp` setelah sesi 24 selesai.
 
 Schema, data, dan index ini dipakai lagi di sesi 30-33 saat REST API Express membaca dan menulis tabel yang sama, kali ini dengan connection pool dan konfigurasi `.env`.
